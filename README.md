@@ -28,6 +28,7 @@ is not published here.
 - [Any other MCP client](#any-other-mcp-client)
 - [Signing in](#signing-in)
 - [What you can ask for](#what-you-can-ask-for)
+- [Skills](#skills)
 - [Tools](#tools)
 - [Toolsets](#toolsets)
 - [ChatGPT](#chatgpt)
@@ -122,6 +123,22 @@ For teams and projects:
 - "Change the *Launch Plan* padlet to a timeline layout with a dark wallpaper."
 
 The agent replies with links to the padlets it worked on, so you can open them in Padlet.
+
+## Skills
+
+Padlet also serves a skill: instructions your agent can load before it starts a task. The
+`create-padlet` skill helps the agent make a padlet that is ready to hand over. It picks a title
+for the exact topic, the format that suits what people will post, post prompts that say what to
+post, and settings that fit who will use it. It adds a pinned example post when other people will
+fill the padlet, or real content when the padlet itself carries the information. It asks you only
+what you alone can decide, and has playbooks for exit tickets, brainstorms, retros, galleries,
+sign-up sheets and more.
+
+Clients that support the MCP Skills extension find it with `skills/list`, load
+`skill://create-padlet/SKILL.md` with `skills/get`, and read its reference files with
+`resources/read`. Loading a skill changes nothing in Padlet: the agent still makes the padlet
+with the tools below, as you. Clients without skills support keep using the tools as before.
+The read-only URLs (`/read-only` and `?toolsets=read_only`) serve no skills.
 
 ## Tools
 
