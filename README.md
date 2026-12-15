@@ -181,7 +181,7 @@ https://mcp.padlet.com/?toolsets=core,board_admin
 | --- | --- |
 | `core` | Your account and libraries; find, read and export padlets; create padlets and change their title, description and icon; add, edit, delete, pin, connect and restore posts; add, edit and delete sections and comments; analyse attachments. Also brings the 2 file-upload tools. |
 | `utility` | Current date and time (`get_time`) |
-| `board_admin` | Per-padlet settings: appearance, layout, post fields, comments and reactions, content settings, sharing and collaborators, submission forms, breakout links, custom fields, pending posts, freezing, archiving, trash, remaking, transferring, automations, Arcade activities, grading and grade sync to your LMS, whiteboard tools |
+| `board_admin` | Per-padlet settings: a summary of the padlet, appearance, layout, post fields, comments and reactions, content settings, sharing and collaborators, submission forms, breakout links, custom fields, pending posts, freezing, archiving, trash, remaking, transferring, automations, Arcade activities, grading and grade sync to your LMS, whiteboard tools |
 | `padlet_sharing` | Who has joined a padlet, and class groups as collaborators |
 | `posts` | Custom field answers, connection labels, moderation, and copying and moving posts |
 | `post_reactions` | Read and add reactions, and vote in polls |
