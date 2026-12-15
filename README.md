@@ -142,7 +142,7 @@ The read-only URLs (`/read-only` and `?toolsets=read_only`) serve no skills.
 
 ## Tools
 
-With the plain URL `https://mcp.padlet.com/` you get these 21 tools, whatever your library role:
+With the plain URL `https://mcp.padlet.com/` you get these 22 tools, whatever your library role:
 
 | Tools | What they do |
 | --- | --- |
@@ -151,12 +151,15 @@ With the plain URL `https://mcp.padlet.com/` you get these 21 tools, whatever yo
 | `save_posts`, `save_sections`, `save_comments`, `delete_padlet_items` | Add and edit posts, sections and comments, and delete them |
 | `start_attachment_upload`, `complete_attachment_upload`, `analyze_post_attachments` | Attach a file from your computer, and read the files on posts |
 | `search_padlet_actions`, `describe_padlet_action`, `run_padlet_read_action`, `run_padlet_write_action`, `run_padlet_destructive_action` | Find and run every other Padlet action your account may use |
+| `send_feedback` | Tell Padlet when a tool did not do what the agent expected |
 
-The last five reach the rest of Padlet: padlet settings and moderation, collaborators,
+The five action tools reach the rest of Padlet: padlet settings and moderation, collaborators,
 submission forms, breakout links, freezing, remaking, transferring, exporting, restoring deleted
 posts, whiteboard tools, automations, grading and grade sync to your LMS, Arcade activities,
-pinning and connecting posts, your account and the current time. If you are an owner, admin or
-teacher in a Padlet for Schools or Teams library, they also reach library administration.
+pinning, connecting, copying, moving and moderating posts, reactions and polls, dashboard folders
+and templates, analytics, your account and the current time. If you are an owner, admin or
+teacher in a Padlet for Schools or Teams library, they also reach library administration,
+members and classes.
 
 The tool names in the toolsets below still work on the plain URL, so a client that saved them
 keeps working. The older tools these tools replaced, such as `get_padlet_content`, `list_padlets`
@@ -174,54 +177,32 @@ https://mcp.padlet.com/?toolsets=core
 https://mcp.padlet.com/?toolsets=core,board_admin
 ```
 
-| Toolset | Tools | What it covers |
-| --- | --- | --- |
-| `core` | 15 + 2 | Find, read and export padlets; create padlets and change their title, description and icon; add, edit, delete, pin, connect and restore posts; add, edit and delete sections and comments; analyse attachments. Also brings the 2 file-upload tools for attaching a file from your computer. |
-| `utility` | 1 | Current date and time (`get_time`) |
-| `board_admin` | 23 | Per-padlet settings: appearance and wallpaper, layout and sorting, post fields, comments and reactions, content settings, sharing and collaborators, submission forms, breakout links, freezing, remaking, transferring to another of your workspaces, automations, Arcade activities, grading and grade sync to your LMS, whiteboard tools |
-| `library` | 24 | Padlet for Schools and Teams library admin: invites and invite links, onboarding, Google/Microsoft sign-in and SAML SSO, approved domains, permissions, content safety, allowed attachment types |
+| Toolset | What it covers |
+| --- | --- |
+| `core` | Your account and libraries; find, read and export padlets; create padlets and change their title, description and icon; add, edit, delete, pin, connect and restore posts; add, edit and delete sections and comments; analyse attachments. Also brings the 2 file-upload tools. |
+| `utility` | Current date and time (`get_time`) |
+| `board_admin` | Per-padlet settings: appearance, layout, post fields, comments and reactions, content settings, sharing and collaborators, submission forms, breakout links, custom fields, pending posts, freezing, archiving, trash, remaking, transferring, automations, Arcade activities, grading and grade sync to your LMS, whiteboard tools |
+| `padlet_sharing` | Who has joined a padlet, and class groups as collaborators |
+| `posts` | Custom field answers, connection labels, moderation, and copying and moving posts |
+| `post_reactions` | Read and add reactions, and vote in polls |
+| `dashboard` | Folders, bookmarks and templates |
+| `grading` | Read grades and grading settings, change settings, and delete grades |
+| `attachment_upload` | The 2 file-upload tools on their own |
+| `analytics` | Padlet and library analytics |
+| `library` | Padlet for Schools and Teams library admin: library details, members and invites, invite links, onboarding, Google/Microsoft sign-in and SAML SSO, approved domains, permissions, content safety, allowed attachment types |
+| `library_membership` | Library members' roles and profiles |
+| `library_classes` | Library classes and their members |
+| `read_only` | Only the tools that find and read padlets |
 
-`?toolsets=core,utility,board_admin,library` gives **41 tools**, or **65** if you are an owner,
-admin or teacher in a Padlet for Schools or Teams library. The `library` toolset appears only for
-those accounts. `?toolsets=core` gives 17 tools (the 15 core tools plus the 2 upload tools).
-Unknown toolset names are ignored.
+`?toolsets=core` gives 19 tools: the 16 core tools, the 2 upload tools and `send_feedback`. The
+`library` and `library_membership` toolsets appear only to owners, admins and teachers in a Padlet
+for Schools or Teams library. Some tools reach accounts in stages, so a toolset may hold fewer
+tools for you than for someone else. Unknown toolset names are ignored. Your client's tool list
+shows each toolset's current tool names.
 
-For a strictly read-only connection, use `https://mcp.padlet.com/read-only`. It serves 4 tools
-that only find and read padlets (`get_current_user_info`, `find_padlets`, `get_padlet`,
-`export_padlet`) and can't create or change anything.
-
-<details>
-<summary>All tool names by toolset</summary>
-
-**core:** `get_current_user_info`, `find_padlets`, `get_padlet`, `export_padlet`,
-`create_padlet`, `update_padlet_heading`, `save_posts`, `save_sections`, `save_comments`,
-`delete_padlet_items`, `analyze_post_attachments`, `restore_posts_and_sections`, `pin_post`,
-`create_post_connection`, `delete_post_connection`. Upload tools served with core:
-`start_attachment_upload`, `complete_attachment_upload`.
-
-**utility:** `get_time`
-
-**board_admin:** `update_padlet_appearance`, `update_padlet_layout`,
-`update_padlet_post_fields`, `update_padlet_engagement`, `get_padlet_content_settings`,
-`update_padlet_content_settings`, `update_padlet_sharing`, `invite_email_as_padlet_collaborator`,
-`update_delete_padlet_collaborator_user`, `update_submission_form_settings`,
-`update_breakout_settings`, `freeze_padlet`, `create_automation`, `delete_automations`,
-`get_padlet_automations`, `remake_padlet`, `transfer_padlet`, `update_auto_remake_settings`,
-`create_padlet_arcade_activity`, `grade_posts`, `sync_grades_to_lms`,
-`get_whiteboard_tool_settings`, `update_whiteboard_tool_settings`
-
-**library:** `list_libraries`, `get_library_info`, `get_library_invite_links`,
-`update_library_invite_links`, `send_library_email_invites`, `remove_library_email_invites`,
-`bulk_invite_library_members`, `get_library_onboarding_flow`,
-`complete_library_onboarding_step`, `get_library_oauth_settings`,
-`update_library_oauth_settings`, `get_library_saml_settings`, `create_library_saml_connection`,
-`update_library_saml_connection`, `validate_saml_metadata_url`,
-`get_library_approved_domains`, `request_library_domain_approval`,
-`remove_library_approved_domains`, `get_library_permissions`, `update_library_permission`,
-`get_library_content_safety`, `update_library_content_safety`,
-`get_library_attachment_type_settings`, `update_library_attachment_type`
-
-</details>
+For a strictly read-only connection, use `https://mcp.padlet.com/read-only`. It serves 5 tools
+that can't create or change anything: `get_current_user_info`, `find_padlets`, `get_padlet` and
+`export_padlet`, which find and read padlets, and `send_feedback`.
 
 ## ChatGPT
 
