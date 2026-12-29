@@ -16,7 +16,8 @@ language.
   (streamable HTTP).
 - **No API key.** You sign in with your own Padlet account in the browser the first time your
   client connects (OAuth).
-- **Acts as you.** The agent can see and change only what you can see and change in Padlet.
+- **Acts as you.** The agent can see and change only what you can see and change in Padlet. It
+  can't change a padlet that you can open only because you have its link.
 
 This repository holds documentation only. The server itself is run by Padlet; its source code
 is not published here.
@@ -104,6 +105,11 @@ The field names vary a little between clients (`servers` or `mcpServers`, `http`
 Your client keeps the sign-in, so you won't be asked again each time. Every tool call runs as
 the signed-in user and follows Padlet's normal permissions: the agent can open the padlets you
 can open and change the ones you can change, nothing more.
+
+There is one extra limit. If you can open a padlet only because you have its link or password, the
+agent can read it but can't post on it or change it, even when the padlet lets visitors post. You
+can still post on it yourself in a browser. For the agent to post there, you must be invited to
+the padlet or be a member of its library or school.
 
 ## What you can ask for
 
