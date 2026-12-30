@@ -17,7 +17,7 @@ language.
 - **No API key.** You sign in with your own Padlet account in the browser the first time your
   client connects (OAuth).
 - **Acts as you.** The agent can see and change only what you can see and change in Padlet. It
-  can't change a padlet that you can open only because you have its link.
+  can't change a padlet that you can open only because you have its link or password.
 
 This repository holds documentation only. The server itself is run by Padlet; its source code
 is not published here.
