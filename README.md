@@ -125,6 +125,7 @@ For teams and projects:
 
 - "Find my board about the Q3 retro and group the posts by theme."
 - "Add each item in TODO.md as a post on my *Sprint Planning* board."
+- "Comment on the latest post in *Design Feedback* and @mention Priya."
 - "Export the *Design Feedback* padlet as a PDF."
 - "Change the *Launch Plan* padlet to a timeline layout with a dark wallpaper."
 
@@ -189,7 +190,7 @@ https://mcp.padlet.com/?toolsets=core,board_admin
 | `utility` | Current date and time (`get_time`) |
 | `board_admin` | Per-padlet settings: a summary of the padlet, appearance, layout, post fields, comments and reactions, content settings, sharing and collaborators, submission forms, breakout links, custom fields, pending posts, freezing, archiving, trash, remaking, transferring, automations, Arcade activities, grading and grade sync to your LMS, whiteboard tools |
 | `padlet_sharing` | Who has joined a padlet, and class groups as collaborators |
-| `posts` | Custom field answers, connection labels, moderation, and copying and moving posts |
+| `posts` | Custom field answers, connection labels, moderation, copying and moving posts, and finding people to @mention |
 | `post_reactions` | Read and add reactions, and vote in polls |
 | `dashboard` | Folders, bookmarks and templates |
 | `grading` | Read grades and grading settings, change settings, and delete grades |
