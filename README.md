@@ -149,35 +149,34 @@ The read-only URLs (`/read-only` and `?toolsets=read_only`) serve no skills.
 
 ## Tools
 
-With the plain URL `https://mcp.padlet.com/` you get these 22 tools, whatever your library role:
+With the plain URL `https://mcp.padlet.com/` you get these 12 tools, whatever your library role.
+The tools call a padlet a board, and a library a workspace:
 
-| Tools | What they do |
+| Tool | What it does |
 | --- | --- |
-| `find_padlets`, `get_padlet`, `create_padlet` | Find your padlets, read one, and create a new one |
-| `update_padlet_heading`, `update_padlet_appearance`, `update_padlet_layout`, `update_padlet_engagement`, `update_padlet_post_fields`, `update_padlet_sharing` | Change a padlet's title, description and icon, its look, its layout, comments and reactions, what a post asks for, and who can open it |
-| `save_posts`, `save_sections`, `save_comments`, `delete_padlet_items` | Add and edit posts, sections and comments, and delete them |
-| `start_attachment_upload`, `complete_attachment_upload`, `analyze_post_attachments` | Attach a file from your computer, and read the files on posts |
-| `search_padlet_actions`, `describe_padlet_action`, `run_padlet_read_action`, `run_padlet_write_action`, `run_padlet_destructive_action` | Find and run every other Padlet action your account may use |
+| `find_boards` | Find your padlets, folders and templates |
+| `get_board` | Read a padlet: its posts, comments and attachments, settings, sharing, contributors, reactions, grades and analytics. Also exports it. |
+| `create_board` | Create a padlet: a blank one, one from a template, a remake of another padlet, or an Arcade activity |
+| `update_board` | Add, edit, move and delete posts, sections and comments, and change a padlet's look, layout, settings, sharing and automations. Also freezes, archives and transfers it. |
+| `delete_board` | Move a padlet to the trash |
+| `upload_file` | Attach a file from your computer |
+| `grade_posts` | Grade posts, delete grades, change grading settings, and sync grades to your LMS |
+| `get_account`, `update_account` | Read your account and the current time, and add, rename and remove folders |
+| `get_workspace`, `update_workspace` | Read your libraries and their analytics, and manage library classes |
 | `send_feedback` | Tell Padlet when a tool did not do what the agent expected |
 
-The five action tools reach the rest of Padlet: padlet settings and moderation, collaborators,
-submission forms, breakout links, freezing, remaking, transferring, exporting, restoring deleted
-posts, whiteboard tools, automations, grading and grade sync to your LMS, Arcade activities,
-pinning, connecting, copying, moving and moderating posts, reactions and polls, dashboard folders
-and templates, analytics, your account and the current time. If you are an owner, admin or
-teacher in a Padlet for Schools or Teams library, they also reach library administration,
-members and classes.
+If you are an owner, admin or teacher in a Padlet for Schools or Teams library, `get_workspace` and
+`update_workspace` also reach library administration and members.
 
-The tool names in the toolsets below still work on the plain URL, so a client that saved them
-keeps working. The older tools these tools replaced, such as `get_padlet_content`, `list_padlets`
-and `update_posts`, no longer work anywhere. A call to one of them gets an error that names the
-tool to use instead.
+The tool names this server listed before, such as `find_padlets`, `get_padlet` and `save_posts`,
+still work on the plain URL, so a client that saved them keeps working. The older tools those
+replaced, such as `get_padlet_content`, `list_padlets` and `update_posts`, no longer work anywhere.
+A call to one of them gets an error that names the tool to use instead.
 
 ## Toolsets
 
-To load named tools instead, add `?toolsets=` with a comma-separated list. Some clients limit how
-many tools a model can see across all connected servers, so you can also load only part of
-Padlet:
+To load only part of Padlet, add `?toolsets=` with a comma-separated list. You get the tools that
+do those jobs, and each tool offers only the parts that belong to the toolsets you asked for:
 
 ```
 https://mcp.padlet.com/?toolsets=core
@@ -186,26 +185,26 @@ https://mcp.padlet.com/?toolsets=core,board_admin
 
 | Toolset | What it covers |
 | --- | --- |
-| `core` | Your account and libraries; find, read and export padlets; create padlets and change their title, description and icon; add, edit, delete, pin, connect and restore posts; add, edit and delete sections and comments; analyse attachments. Also brings the 2 file-upload tools. |
-| `utility` | Current date and time (`get_time`) |
+| `core` | Your account and libraries; find, read and export padlets; create padlets and change their title, description and icon; add, edit, delete, pin, connect and restore posts; add, edit and delete sections and comments; analyse attachments. Also brings `upload_file`. |
+| `utility` | Current date and time (`get_account`) |
 | `board_admin` | Per-padlet settings: a summary of the padlet, appearance, layout, post fields, comments and reactions, content settings, sharing and collaborators, submission forms, breakout links, custom fields, pending posts, freezing, archiving, trash, remaking, transferring, automations, Arcade activities, grading and grade sync to your LMS, whiteboard tools |
 | `padlet_sharing` | Who has joined a padlet, and class groups as collaborators |
 | `posts` | Custom field answers, connection labels, moderation, copying and moving posts, and finding people to @mention |
 | `post_reactions` | Read and add reactions, and vote in polls |
 | `dashboard` | Folders, bookmarks and templates |
 | `grading` | Read grades and grading settings, change settings, and delete grades |
-| `attachment_upload` | The 2 file-upload tools on their own |
+| `attachment_upload` | `upload_file` on its own |
 | `analytics` | Padlet and library analytics |
 | `library` | Padlet for Schools and Teams library admin: library details, members and invites, invite links, onboarding, Google/Microsoft sign-in and SAML SSO, approved domains, permissions, content safety, allowed attachment types |
 | `library_membership` | Library members' roles and profiles |
 | `library_classes` | Library classes and their members |
 | `read_only` | Only the tools that find and read padlets |
 
-`?toolsets=core` gives 19 tools: the 16 core tools, the 2 upload tools and `send_feedback`. The
-`library` and `library_membership` toolsets appear only to owners, admins and teachers in a Padlet
-for Schools or Teams library. Some tools reach accounts in stages, so a toolset may hold fewer
-tools for you than for someone else. Unknown toolset names are ignored. Your client's tool list
-shows each toolset's current tool names.
+`?toolsets=core` gives 8 tools: `get_account`, `find_boards`, `get_board`, `create_board`,
+`update_board`, `upload_file`, `get_workspace` and `send_feedback`, which comes with every toolset.
+The `library` and `library_membership` toolsets work only for owners, admins and teachers in a
+Padlet for Schools or Teams library. Some features reach accounts in stages, so a tool may offer
+less for you than for someone else. Unknown toolset names are ignored.
 
 For a strictly read-only connection, use `https://mcp.padlet.com/read-only`. It serves 5 tools
 that can't create or change anything: `get_current_user_info`, `find_padlets`, `get_padlet` and
@@ -213,22 +212,19 @@ that can't create or change anything: `get_current_user_info`, `find_padlets`, `
 
 ## ChatGPT
 
-Padlet's app in ChatGPT connects to this same server, but lists one tool for each operation. It
-has no action tools. It lists the first 16 tools above, plus each toolset tool that does a job
-none of them covers, such as `freeze_padlet`, `remake_padlet` and the library tools. A new Padlet
-tool appears in ChatGPT after OpenAI approves it.
+Padlet's app in ChatGPT connects to this same server and lists the same tools, except `upload_file`
+and `send_feedback`. To attach a file, add it to the chat. A new Padlet tool appears in ChatGPT
+after OpenAI approves it.
 
 ## Limits and safety
 
 - **Everything runs as you.** There is no shared service account. Library tools still check
   your role in that library on every call.
-- **Changes you can undo, and changes you can't.** Deleted posts and sections can be restored
-  with `restore_posts_and_sections`. A tool is marked destructive when it overwrites what a person
-  wrote, deletes something, or changes a whole library in a way that can't be put back exactly.
-  Clients that honour MCP tool annotations can ask you before running those tools. On the plain
-  URL they are `update_padlet_heading`, `update_padlet_sharing`, `save_posts`, `save_sections`,
-  `save_comments`, `delete_padlet_items`, `complete_attachment_upload` and
-  `run_padlet_destructive_action`, which runs every destructive action.
+- **Changes you can undo, and changes you can't.** `update_board` can restore deleted posts and
+  sections. A tool is marked destructive when any change it offers overwrites what a person wrote,
+  deletes something, or changes a whole library in a way that can't be put back exactly. Clients
+  that honour MCP tool annotations can ask you before running those tools. On the plain URL they
+  are `update_board`, `delete_board`, `grade_posts`, `update_account` and `update_workspace`.
 - **Sandbox (whiteboard) padlets** are only partly supported; the other padlet formats are
   fully supported.
 
